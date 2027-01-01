@@ -98,7 +98,8 @@ def fit_pca(
     Raises
     ------
     ValueError
-        If ``n_components`` is not a positive integer within the data's rank.
+        If ``n_components`` is not a positive integer within
+        ``min(n_observations, n_variables)``.
     """
     max_components = min(data.shape)
     if not 1 <= n_components <= max_components:
