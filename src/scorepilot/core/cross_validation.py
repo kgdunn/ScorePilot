@@ -151,7 +151,8 @@ def cross_validate(
         Already preprocessed blocks from :func:`apply_spec`. ``y_block`` is
         required for PLS.
     max_components
-        Largest component count to evaluate. Defaults to the data's rank.
+        Largest component count to evaluate. Defaults to the selector's
+        default (based on ``min(n_observations, n_variables)``).
     n_splits
         Number of K-fold splits (clamped to the number of observations). For PCA
         under the element-wise scheme this is the number of element folds.
@@ -312,11 +313,11 @@ def _pls_curves(
 
     The selector returns the validated R2Y per component directly (the ``"total"``
     column of ``r2y_validated``); the calibration R2Y is the fitted model's
-    ``r2_cumulative_``. ``selection_is_stable`` reports whether the recommended
-    count was the stable modal choice across the cross-validation repeats, and
-    ``selection_distribution`` gives the per-count vote share. The +/-1 SE band is
-    the selector's ``q2_se`` (the per-fold total-PRESS standard error on the Q2
-    scale).
+    ``r2_cumulative_``. ``stable`` reports whether the recommended count was the
+    stable modal choice across the cross-validation repeats, and ``vote_share``
+    gives the fraction of repeats that voted for the recommended count. The
+    +/-1 SE band is the selector's ``q2_se`` (the per-fold total-PRESS standard
+    error on the Q2 scale).
     """
     selection = PLS.select_n_components(
         x_block,

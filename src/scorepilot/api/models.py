@@ -471,11 +471,12 @@ def model_cross_validation(
     Q2 the cross-validated (out-of-sample) prediction, with the recommended
     component count flagged.
 
-    ``max_components`` extends the curve beyond the model's current count (capped
-    at the auto-fit ceiling) so the component explorer can show the diminishing
-    returns of adding more. ``selection_rule`` (and, for PCA, ``cv_scheme``)
-    choose how the recommended count is picked; ``n_repeats`` and
-    ``min_q2_increase`` tune the cross-validation.
+    When ``max_components`` is omitted, the curve is evaluated up to the model's
+    current component count. When it is supplied, it extends the curve further,
+    capped at the auto-fit ceiling, so the component explorer can show the
+    diminishing returns of adding more. ``selection_rule`` (and, for PCA,
+    ``cv_scheme``) choose how the recommended count is picked; ``n_repeats``
+    and ``min_q2_increase`` tune the cross-validation.
     """
     model = repository.get(model_id)
     if model is None:

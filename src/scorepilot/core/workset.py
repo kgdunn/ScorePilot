@@ -115,9 +115,12 @@ class AppliedWorkset:
 def apply_spec(df: pd.DataFrame, spec: PreprocessingSpec) -> AppliedWorkset:
     """Apply a preprocessing spec to a dataset, returning the X (and Y) matrices.
 
-    Columns are coerced to numeric, transformed per the spec, then mean-centered
-    and scaled. Excluded rows and columns are dropped. The result needs no further
-    scaling before fitting.
+    Columns are coerced to numeric, transformed per the spec, then mean-centered.
+    Scaling is then applied per column according to the spec's per-column entry
+    (falling back to ``default_scaling``); a column may be scaled to unit
+    variance, Pareto-scaled, or left centered-only when its effective scaling is
+    ``ScalingKind.NONE``. Excluded rows and columns are dropped. The result
+    needs no further preprocessing before fitting.
 
     Raises
     ------
